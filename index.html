@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizenship Interview Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🏛️ Citizenship Interview Practice</h1>
+        <p>Practice your USCIS naturalization interview!</p>
+    </div>
+
+    <!-- TOPIC SELECTION SCREEN -->
+    <div class="screen" id="topicScreen">
+        <h2 class="section-title">Choose Your Topic</h2>
+        <p class="section-sub">Start with Easy and work your way up!</p>
+
+        <div class="topic-grid">
+
+            <div class="topic-card easy" onclick="selectTopic('symbols')">
+                <span class="badge easy-badge">⭐ Easy</span>
+                <div class="topic-icon">🇺🇸</div>
+                <h3>American Symbols & Holidays</h3>
+                <p>Flag, anthem, national holidays</p>
+            </div>
+
+            <div class="topic-card medium" onclick="selectTopic('government')">
+                <span class="badge medium-badge">⭐⭐ Medium</span>
+                <div class="topic-icon">🏛️</div>
+                <h3>How Government Works</h3>
+                <p>Branches, Congress, President</p>
+            </div>
+
+            <div class="topic-card medium" onclick="selectTopic('rights')">
+                <span class="badge medium-badge">⭐⭐ Medium</span>
+                <div class="topic-icon">📜</div>
+                <h3>Rights & Freedoms</h3>
+                <p>Bill of Rights, amendments, freedoms</p>
+            </div>
+
+            <div class="topic-card hard" onclick="selectTopic('history')">
+                <span class="badge hard-badge">⭐⭐⭐ Hard</span>
+                <div class="topic-icon">📚</div>
+                <h3>American History</h3>
+                <p>Independence, Civil War, World Wars</p>
+            </div>
+
+            <div class="topic-card hard" onclick="selectTopic('voting')">
+                <span class="badge hard-badge">⭐⭐⭐ Hard</span>
+                <div class="topic-icon">🗳️</div>
+                <h3>Voting & Elections</h3>
+                <p>Voting rights, elections, citizenship</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div class="screen" id="gameScreen" style="display:none">
+
+        <!-- BACK BUTTON & TOPIC NAME -->
+        <div class="game-topbar">
+            <button class="btn-back" onclick="goBack()">← Back</button>
+            <span class="topic-label" id="topicLabel"></span>
+            <span class="difficulty-label" id="difficultyLabel"></span>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="progress-text" id="progressText">Question 1 of 10</p>
+
+        <!-- SCENE -->
+        <div class="scene">
+
+            <!-- OFFICER -->
+            <div class="character officer-side">
+                <div class="avatar">👮</div>
+                <div class="name">Officer Johnson</div>
+                <div class="speech-bubble officer-bubble" id="officerSpeech">
+                    Good morning! I will ask you some civics questions today. Are you ready?
+                </div>
+            </div>
+
+            <!-- STUDENT -->
+            <div class="character student-side">
+                <div class="avatar">😊</div>
+                <div class="name">You</div>
+                <div class="speech-bubble student-bubble" id="studentSpeech">
+                    Yes, I am ready!
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ANSWER BOX -->
+        <div class="answer-box" id="answerBox" style="display:none">
+            <p class="answer-label">📢 Practice saying this answer out loud:</p>
+            <p class="answer-text" id="answerText"></p>
+            <p class="hint-text" id="hintText"></p>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="button-group" id="startButtons">
+            <button class="btn-start" onclick="startGame()">▶ Start Interview</button>
+        </div>
+
+        <div class="button-group" id="gameButtons" style="display:none">
+            <button class="btn-know" onclick="nextQuestion('know')">✅ I Got It!</button>
+            <button class="btn-review" onclick="nextQuestion('review')">🔄 Need More Practice</button>
+        </div>
+
+    </div>
+
+    <!-- SCORE SCREEN -->
+    <div class="screen" id="scoreScreen" style="display:none">
+        <div class="score-card">
+            <h2>🎉 Interview Complete!</h2>
+            <div class="score-circle">
+                <span id="scoreNumber"></span>
+            </div>
+            <p id="scoreMessage"></p>
+
+            <div class="review-list" id="reviewList"></div>
+
+            <div class="button-group">
+                <button class="btn-start" onclick="restartTopic()">🔄 Try Again</button>
+                <button class="btn-back-home" onclick="goHome()">🏠 Choose New Topic</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
