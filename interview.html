@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USCIS Interview Simulator</title>
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <button class="btn-back" onclick="window.location.href='index.html'">← Back to Topics</button>
+        <h1>🏛️ USCIS Interview Simulator</h1>
+        <p>Practice the real citizenship interview!</p>
+    </div>
+
+    <!-- SCREEN 1: ROLE SELECTION -->
+    <div class="screen" id="roleScreen">
+        <div class="welcome-card">
+            <div class="office-image">🏢</div>
+            <h2>USCIS Interview Simulator</h2>
+            <p class="welcome-sub">Choose your role for the realistic interview experience</p>
+
+            <div class="role-selection">
+                <div class="role-card officer-role" onclick="selectRole('officer')">
+                    <div class="role-icon">👮</div>
+                    <h3>USCIS Officer</h3>
+                    <p>Control the interview, ask questions, and evaluate student answers</p>
+                    <div class="role-features">
+                        <span>📋 Ask questions</span>
+                        <span>👀 Review responses</span>
+                        <span>✅ Judge correctness</span>
+                    </div>
+                </div>
+
+                <div class="role-card student-role" onclick="selectRole('student')">
+                    <div class="role-icon">😊</div>
+                    <h3>Citizenship Applicant</h3>
+                    <p>Take the interview as a student, provide verbal answers without seeing options</p>
+                    <div class="role-features">
+                        <span>🎧 Listen to questions</span>
+                        <span>✍️ Type your answers</span>
+                        <span>📊 Get results</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions-box">
+                <h3>📋 How It Works</h3>
+                <ul>
+                    <li>🖥️ <strong>Open two browser tabs/windows</strong></li>
+                    <li>👮 <strong>One person plays the Officer</strong> - reads questions & evaluates answers</li>
+                    <li>😊 <strong>Another person plays the Student</strong> - types verbal answers</li>
+                    <li>🔄 <strong>They sync automatically</strong> - no shared screen needed!</li>
+                    <li>🎯 <strong>100% realistic:</strong> Officer judges answers just like real USCIS!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: GREETING -->
+    <div class="screen" id="greetingScreen" style="display:none">
+        <div class="interview-room">
+
+            <!-- OFFICER -->
+            <div class="officer-desk">
+                <div class="officer-avatar">👮</div>
+                <div class="officer-name">Officer Johnson</div>
+                <div class="officer-speech" id="greetingSpeech">
+                    Good morning! Please have a seat.
+                </div>
+            </div>
+
+            <!-- STUDENT -->
+            <div class="student-area">
+                <div class="student-avatar">😊</div>
+                <div class="student-name" id="studentNameDisplay">You</div>
+                <div class="student-speech">
+                    Good morning, Officer.
+                </div>
+            </div>
+
+        </div>
+
+        <div class="greeting-buttons">
+            <button class="btn-start-interview" onclick="startInterview()">
+                ▶ Begin Interview
+            </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: QUESTION -->
+    <div class="screen" id="questionScreen" style="display:none">
+
+        <!-- TOP BAR -->
+        <div class="question-topbar">
+            <div class="question-counter" id="questionCounter">
+                Question 1 of 10
+            </div>
+            <div class="score-tracker">
+                <span class="score-correct" id="scoreCorrect">✅ 0</span>
+                <span class="score-wrong" id="scoreWrong">❌ 0</span>
+            </div>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- INTERVIEW ROOM -->
+        <div class="interview-room">
+
+            <!-- OFFICER -->
+            <div class="officer-desk">
+                <div class="officer-avatar">👮</div>
+                <div class="officer-name">Officer Johnson</div>
+                <div class="officer-speech" id="questionText">
+                    Loading question...
+                </div>
+            </div>
+
+            <!-- STUDENT -->
+            <div class="student-area">
+                <div class="student-avatar">😊</div>
+                <div class="student-name" id="studentNameQuestion">You</div>
+                <div class="student-speech" id="studentResponse">
+                    Please choose your answer below...
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ANSWER CHOICES -->
+        <div class="choices-box" id="choicesBox">
+            <button class="choice-btn" id="choiceA" onclick="selectAnswer(0)">
+                <span class="choice-letter">A</span>
+                <span class="choice-text" id="choiceTextA">...</span>
+            </button>
+            <button class="choice-btn" id="choiceB" onclick="selectAnswer(1)">
+                <span class="choice-letter">B</span>
+                <span class="choice-text" id="choiceTextB">...</span>
+            </button>
+            <button class="choice-btn" id="choiceC" onclick="selectAnswer(2)">
+                <span class="choice-letter">C</span>
+                <span class="choice-text" id="choiceTextC">...</span>
+            </button>
+            <button class="choice-btn" id="choiceD" onclick="selectAnswer(3)">
+                <span class="choice-letter">D</span>
+                <span class="choice-text" id="choiceTextD">...</span>
+            </button>
+        </div>
+
+        <!-- FEEDBACK BOX -->
+        <div class="feedback-box" id="feedbackBox" style="display:none">
+            <p class="feedback-text" id="feedbackText"></p>
+            <p class="correct-answer" id="correctAnswerText"></p>
+            <button class="btn-next" id="nextBtn" onclick="nextQuestion()">
+                Next Question →
+            </button>
+        </div>
+
+    </div>
+
+    <!-- SCREEN 4: RESULT -->
+    <div class="screen" id="resultScreen" style="display:none">
+        <div class="result-card">
+
+            <!-- PASS OR FAIL BADGE -->
+            <div class="result-badge" id="resultBadge"></div>
+
+            <h2 id="resultTitle"></h2>
+            <p id="resultName"></p>
+
+            <!-- SCORE DISPLAY -->
+            <div class="score-display">
+                <div class="score-big" id="scoreBig"></div>
+                <p id="scoreSubtext"></p>
+            </div>
+
+            <!-- BREAKDOWN -->
+            <div class="score-breakdown">
+                <div class="breakdown-item correct-item">
+                    <span class="breakdown-icon">✅</span>
+                    <span class="breakdown-label">Correct</span>
+                    <span class="breakdown-number" id="totalCorrect"></span>
+                </div>
+                <div class="breakdown-item wrong-item">
+                    <span class="breakdown-icon">❌</span>
+                    <span class="breakdown-label">Wrong</span>
+                    <span class="breakdown-number" id="totalWrong"></span>
+                </div>
+            </div>
+
+            <!-- REVIEW WRONG ANSWERS -->
+            <div class="review-section" id="reviewSection">
+                <h3>📝 Review Your Mistakes:</h3>
+                <div class="review-list" id="reviewList"></div>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="result-buttons">
+                <button class="btn-tryagain" onclick="tryAgain()">
+                    🔄 Try Again
+                </button>
+                <button class="btn-home" onclick="goHome()">
+                    🏠 Go Home
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="interview.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student - USCIS Interview</title>
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>😊 USCIS Interview - Student View</h1>
+        <p>Listen carefully to the officer's questions</p>
+    </div>
+
+    <!-- STUDENT INTERFACE -->
+    <div class="screen" id="studentInterface">
+        <div class="student-card">
+
+            <!-- STUDENT INFO -->
+            <div class="student-welcome">
+                <h2>Welcome, <span id="studentNameDisplay">Student</span>!</h2>
+                <p>Please wait for the officer to begin the interview.</p>
+                <div class="connection-status" id="connectionStatus">
+                    🔴 Connecting to officer...
+                </div>
+            </div>
+
+            <!-- QUESTION AREA -->
+            <div class="question-area" id="questionArea" style="display:none">
+                <div class="officer-instruction">
+                    <div class="officer-avatar-small">👮</div>
+                    <div class="instruction-text" id="instructionText">
+                        The officer just asked you a question. Please provide your answer below.
+                    </div>
+                </div>
+
+                <!-- ANSWER INPUT -->
+                <div class="answer-input-container">
+                    <label for="studentAnswerInput">Your Answer:</label>
+                    <textarea 
+                        id="studentAnswerInput" 
+                        placeholder="Type your answer here..."
+                        maxlength="500"
+                        rows="3"
+                    ></textarea>
+                    <button class="btn-submit-answer" onclick="submitAnswer()" disabled>
+                        Submit Answer →
+                    </button>
+                </div>
+
+                <!-- FEEDBACK -->
+                <div class="student-feedback" id="studentFeedback" style="display:none">
+                    <div class="feedback-message" id="feedbackMessage"></div>
+                </div>
+            </div>
+
+            <!-- RESULTS -->
+            <div class="results-area" id="resultsArea" style="display:none">
+                <h2>Interview Complete!</h2>
+                <div class="final-score">
+                    <div class="score-summary" id="scoreSummary"></div>
+                    <div class="pass-fail" id="passFail"></div>
+                </div>
+                <button class="btn-home" onclick="goHome()">🏠 Return Home</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="interview-student.js"></script>
+</body>
+</html>
