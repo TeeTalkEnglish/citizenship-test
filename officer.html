@@ -21,82 +21,59 @@
 
             <!-- STUDENT INFO -->
             <div class="student-info">
-                <h3>Student: <span id="studentNameDisplay">Waiting for student...</span></h3>
+                <h3>Student: <span id="studentNameDisplay">Practice Student</span></h3>
                 <div class="connection-status" id="connectionStatus">
                     🔴 Not Connected
                 </div>
             </div>
 
-            <!-- QUESTION DISPLAY -->
-            <div class="question-display" id="questionDisplay" style="display:none">
-                <h3>Current Question:</h3>
-                <div class="question-text" id="officerQuestionText"></div>
-                <div class="officer-instruction">
-                    <strong>👄 Read this question aloud to the student:</strong><br>
-                    "<span id="questionToRead"></span>"
-                </div>
-                <div class="correct-answer">
-                    <strong>Correct Answer:</strong> <span id="correctAnswer"></span>
-                </div>
-            </div>
-
-            <!-- OFFICER CONTROLS -->
-            <div class="officer-controls">
+            <!-- START BUTTON -->
+            <div class="officer-controls" id="startSection">
                 <button class="btn-control" id="startBtn" onclick="startInterview()">
                     ▶ Start Interview
                 </button>
-                <button class="btn-control" id="nextBtn" onclick="nextQuestion()" style="display:none">
-                    Next Question →
-                </button>
-                <button class="btn-control" id="endBtn" onclick="endInterview()" style="display:none">
-                    End Interview
-                </button>
             </div>
 
-            <!-- STUDENT RESPONSE MONITOR -->
-            <div class="response-monitor" id="responseMonitor" style="display:none">
-                <h3>Student Response:</h3>
+            <!-- INTERVIEW SECTION (hidden until started) -->
+            <div id="interviewSection" style="display:none">
+<!-- QUESTION COUNTER + PROGRESS BAR -->
+<div class="question-counter">
+    <span id="questionCounter">Question 1 of 10</span>
+    <span id="questionAnswered">Answered: 0</span>
+</div>
+<div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+</div>
+                <!-- QUESTION DISPLAY -->
+                <div class="question-display">
+                    <h3>❓ Current Question:</h3>
+                    <div class="question-text" id="officerQuestionText"></div>
 
-                <!-- OFFICER SIMULATES STUDENT ANSWER -->
-                <div class="simulate-student" id="simulateStudent">
-                    <p><strong>Simulate what the student might say:</strong></p>
-                    <textarea
-                        id="simulatedAnswer"
-                        placeholder="Type what the student would answer..."
-                        rows="3"
-                        maxlength="500"
-                    ></textarea>
-                    <button class="btn-simulate-submit" onclick="submitSimulatedAnswer()">
-                        Submit Student Answer →
-                    </button>
-                </div>
-
-                <!-- STUDENT ANSWER DISPLAY -->
-                <div class="student-answer-display" id="studentAnswerDisplay" style="display:none">
-                    <strong>Student said:</strong> <span id="studentAnswerText"></span>
-                </div>
-
-                <!-- OFFICER EVALUATION CONTROLS -->
-                <div class="evaluation-controls" id="evaluationControls" style="display:none">
-                    <p><strong>Is this answer correct?</strong></p>
-                    <div class="evaluation-buttons">
-                        <button class="btn-evaluate correct-btn" onclick="evaluateAnswer(true)">
-                            ✅ Correct
-                        </button>
-                        <button class="btn-evaluate incorrect-btn" onclick="evaluateAnswer(false)">
-                            ❌ Incorrect
-                        </button>
+                    <div class="correct-answer">
+                        ✅ <strong>Correct Answer:</strong>
+                        <span id="correctAnswer"></span>
                     </div>
                 </div>
 
-                <div class="feedback" id="officerFeedback"></div>
-            </div>
+                <!-- OFFICER FEEDBACK -->
+                <div id="officerFeedback" style="margin: 10px 0; font-size: 1.1rem;"></div>
 
-            <!-- SCORE TRACKER -->
-            <div class="score-display" id="scoreDisplay" style="display:none">
-                <div class="score-item">✅ Correct: <span id="correctCount">0</span></div>
-                <div class="score-item">❌ Wrong: <span id="wrongCount">0</span></div>
+                <!-- JUDGE BUTTONS -->
+                <div class="judge-buttons">
+                    <button onclick="markWrong()" class="btn-wrong">❌ Wrong</button>
+                    <button onclick="markCorrect()" class="btn-correct">✅ Correct</button>
+                </div>
+
+           
+
+                <!-- SCORE TRACKER -->
+                <div class="score-display">
+                    <div class="score-item">✅ Correct: <span id="correctCount">0</span></div>
+                    <div class="score-item">❌ Wrong: <span id="wrongCount">0</span></div>
+                </div>
+
             </div>
+            <!-- end interviewSection -->
 
         </div>
     </div>

@@ -15,56 +15,99 @@
     </div>
 
     <!-- TOPIC SELECTION SCREEN -->
-    <div class="screen" id="topicScreen">
-        <h2 class="section-title">Choose Your Topic</h2>
-        <p class="section-sub">Start with Easy and work your way up!</p>
+<div class="screen" id="topicScreen">
+    <h2 class="section-title">Choose Your Topic</h2>
+    <p class="section-sub">Start with Easy and work your way up!</p>
 
-        <div class="topic-grid">
+    <!-- =====================
+         SECTION 1: GUIDE
+         ===================== -->
+    <div class="section-label">
+        <span class="section-label-icon">🗺️</span>
+        <span>Start Here — Learn the Process</span>
+    </div>
 
-            <div class="topic-card easy" onclick="selectTopic('symbols')">
-                <span class="badge easy-badge">⭐ Easy</span>
-                <div class="topic-icon">🇺🇸</div>
-                <h3>American Symbols & Holidays</h3>
-                <p>Flag, anthem, national holidays</p>
-            </div>
-
-            <div class="topic-card medium" onclick="selectTopic('government')">
-                <span class="badge medium-badge">⭐⭐ Medium</span>
-                <div class="topic-icon">🏛️</div>
-                <h3>How Government Works</h3>
-                <p>Branches, Congress, President</p>
-            </div>
-
-            <div class="topic-card medium" onclick="selectTopic('rights')">
-                <span class="badge medium-badge">⭐⭐ Medium</span>
-                <div class="topic-icon">📜</div>
-                <h3>Rights & Freedoms</h3>
-                <p>Bill of Rights, amendments, freedoms</p>
-            </div>
-
-            <div class="topic-card hard" onclick="selectTopic('history')">
-                <span class="badge hard-badge">⭐⭐⭐ Hard</span>
-                <div class="topic-icon">📚</div>
-                <h3>American History</h3>
-                <p>Independence, Civil War, World Wars</p>
-            </div>
-
-            <div class="topic-card hard" onclick="selectTopic('voting')">
-                <span class="badge hard-badge">⭐⭐⭐ Hard</span>
-                <div class="topic-icon">🗳️</div>
-                <h3>Voting & Elections</h3>
-                <p>Voting rights, elections, citizenship</p>
-            </div>
-
-              <div class="topic-card hard" onclick="window.location.href='interview.html'">
-                <span class="badge hard-badge">⭐⭐⭐ Hard</span>
-                <div class="topic-icon">🇺🇸</div>
-                <h3>Citizenship Test Simulator</h3>
-                <p>Practice for the actual citizenship test</p>
-            </div>
-
+    <div class="topic-grid single-row">
+        <div class="topic-card guide-card" onclick="window.location.href='steps.html'">
+            <span class="badge guide-badge">🗺️ Guide</span>
+            <div class="topic-icon">🗽</div>
+            <h3>Road to Citizenship</h3>
+            <p>Step-by-step guide to the naturalization process</p>
         </div>
     </div>
+
+    <!-- =====================
+         SECTION 2: CIVICS PRACTICE
+         ===================== -->
+    <div class="section-label">
+        <span class="section-label-icon">📚</span>
+        <span>Practice — Civics & USCIS Questions</span>
+    </div>
+
+    <div class="topic-grid">
+        <div class="topic-card easy" onclick="selectTopic('symbols')">
+            <span class="badge easy-badge">⭐ Easy</span>
+            <div class="topic-icon">🇺🇸</div>
+            <h3>American Symbols & Holidays</h3>
+            <p>Flag, anthem, national holidays</p>
+        </div>
+
+        <div class="topic-card medium" onclick="selectTopic('government')">
+            <span class="badge medium-badge">⭐⭐ Medium</span>
+            <div class="topic-icon">🏛️</div>
+            <h3>How Government Works</h3>
+            <p>Branches, Congress, President</p>
+        </div>
+
+        <div class="topic-card medium" onclick="selectTopic('rights')">
+            <span class="badge medium-badge">⭐⭐ Medium</span>
+            <div class="topic-icon">📜</div>
+            <h3>Rights & Freedoms</h3>
+            <p>Bill of Rights, amendments, freedoms</p>
+        </div>
+
+        <div class="topic-card hard" onclick="selectTopic('history')">
+            <span class="badge hard-badge">⭐⭐⭐ Hard</span>
+            <div class="topic-icon">📚</div>
+            <h3>American History</h3>
+            <p>Independence, Civil War, World Wars</p>
+        </div>
+
+        <div class="topic-card hard" onclick="selectTopic('voting')">
+            <span class="badge hard-badge">⭐⭐⭐ Hard</span>
+            <div class="topic-icon">🗳️</div>
+            <h3>Voting & Elections</h3>
+            <p>Voting rights, elections, citizenship</p>
+        </div>
+    </div>
+
+    <!-- =====================
+         SECTION 3: REAL TEST
+         ===================== -->
+    <div class="section-label">
+        <span class="section-label-icon">🏆</span>
+        <span>Final Challenge — Real Test Simulation</span>
+    </div>
+
+    <div class="topic-grid single-row">
+        <div class="topic-card final-card" 
+             onclick="window.location.href='interview.html'">
+            <span class="badge final-badge">🏆 Real Test</span>
+            <div class="topic-icon">👮</div>
+            <h3>Citizenship Test Simulator</h3>
+            <p>Simulate the real USCIS interview with an officer</p>
+        </div>
+
+        <div class="topic-card final-card"
+             onclick="window.location.href='officer.html'">
+            <span class="badge final-badge">🏆 Real Test</span>
+            <div class="topic-icon">🎯</div>
+            <h3>Officer Console</h3>
+            <p>Full interview simulation — officer asks, student answers out loud</p>
+        </div>
+    </div>
+
+</div>
 
     <!-- GAME SCREEN -->
     <div class="screen" id="gameScreen" style="display:none">

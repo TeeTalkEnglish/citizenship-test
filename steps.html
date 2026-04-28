@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizenship Test - Step by Step Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* =====================
+           STEPS PAGE STYLES
+           ===================== */
+        body {
+            background-color: #f0f4f8;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #E64A19, #FF5722);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin: 0 0 8px 0;
+        }
+
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .btn-back {
+            position: absolute;
+            left: 20px;
+            top: 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-back:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* =====================
+           INTRO BANNER
+           ===================== */
+        .intro-banner {
+            background: white;
+            max-width: 850px;
+            margin: 30px auto 10px auto;
+            border-radius: 15px;
+            padding: 25px 30px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .intro-banner h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .intro-banner p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .intro-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #E64A19;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* =====================
+           TIMELINE
+           ===================== */
+        .timeline {
+            max-width: 850px;
+            margin: 20px auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Vertical line connecting steps */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #E64A19, #FF9800, #4CAF50);
+            border-radius: 4px;
+        }
+
+        /* =====================
+           STEP CARD
+           ===================== */
+        .step-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 25px 25px 90px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .step-card:hover {
+            transform: translateX(6px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Step number circle */
+        .step-number {
+            position: absolute;
+            left: -22px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #222;
+            margin: 0;
+        }
+
+        .step-badge {
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-required {
+            background: #fdecea;
+            color: #c62828;
+        }
+
+        .badge-important {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .badge-optional {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-final {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .step-description {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        /* Details inside step */
+        .step-details {
+            display: none;
+            margin-top: 15px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-card.open .step-details {
+            display: block;
+        }
+
+        .step-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .toggle-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            color: #aaa;
+        }
+
+        /* Info list inside details */
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 15px 0;
+        }
+
+        .info-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.9rem;
+            color: #444;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li span.icon {
+            font-size: 1rem;
+            min-width: 20px;
+        }
+
+        /* Tip box */
+        .tip-box {
+            background: #fffde7;
+            border-left: 4px solid #FFC107;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .tip-box strong {
+            color: #e65100;
+        }
+
+        /* Practice button inside step */
+        .btn-practice {
+            display: inline-block;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #E64A19, #FF5722);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 3px 10px rgba(230, 74, 25, 0.3);
+        }
+
+        .btn-practice:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(230, 74, 25, 0.4);
+        }
+
+        /* =====================
+           BOTTOM CTA
+           ===================== */
+        .cta-section {
+            max-width: 850px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, #E64A19, #FF5722);
+            border-radius: 20px;
+            padding: 35px;
+            color: white;
+        }
+
+        .cta-card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-card p {
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            background: white;
+            color: #E64A19;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-cta-outline:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Colors for each step */
+        .step-1 .step-number { background: #1565C0; }
+        .step-2 .step-number { background: #6A1B9A; }
+        .step-3 .step-number { background: #E65100; }
+        .step-4 .step-number { background: #2E7D32; }
+        .step-5 .step-number { background: #00838F; }
+        .step-6 .step-number { background: #AD1457; }
+        .step-7 .step-number { background: #E64A19; }
+
+        .step-1 { border-left: 5px solid #1565C0; }
+        .step-2 { border-left: 5px solid #6A1B9A; }
+        .step-3 { border-left: 5px solid #E65100; }
+        .step-4 { border-left: 5px solid #2E7D32; }
+        .step-5 { border-left: 5px solid #00838F; }
+        .step-6 { border-left: 5px solid #AD1457; }
+        .step-7 { border-left: 5px solid #E64A19; }
+
+        @media (max-width: 600px) {
+            .timeline::before { left: 30px; }
+            .step-card { padding: 20px 15px 20px 70px; }
+            .intro-stats { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header" style="position:relative;">
+        <button class="btn-back" onclick="window.location.href='index.html'">
+            ← Back
+        </button>
+        <h1>🗽 Road to U.S. Citizenship</h1>
+        <p>Step-by-step guide to the naturalization process</p>
+    </div>
+
+    <!-- INTRO BANNER -->
+    <div class="intro-banner">
+        <h2>What is the Naturalization Process?</h2>
+        <p>
+            Naturalization is the process by which a non-U.S. citizen voluntarily
+            becomes a U.S. citizen. The process involves several steps, including
+            filing an application, attending a biometrics appointment, passing an
+            interview, and taking the Oath of Allegiance.
+        </p>
+        <div class="intro-stats">
+            <div class="stat-box">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Steps Total</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">6/10</div>
+                <div class="stat-label">Civics Pass Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Years as Resident</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100</div>
+                <div class="stat-label">Civics Questions to Study</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+
+        <!-- STEP 1 -->
+        <div class="step-card step-1" onclick="toggleStep(this)">
+            <div class="step-number">1</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">📋</span>
+                    <h3 class="step-title">Check Your Eligibility</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-required">Required</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                Before applying, make sure you meet all the basic requirements
+                to become a U.S. citizen.
+            </p>
+            <div class="step-details">
+                <ul class="info-list">
+                    <li><span class="icon">🟢</span> Be at least <strong>18 years old</strong></li>
+                    <li><span class="icon">🟢</span> Be a <strong>Lawful Permanent Resident (Green Card holder)</strong> for at least 5 years (or 3 years if married to a U.S. citizen)</li>
+                    <li><span class="icon">🟢</span> Have lived in the U.S. for at least <strong>30 months</strong> of the past 5 years</li>
+                    <li><span class="icon">🟢</span> Be able to <strong>read, write, and speak basic English</strong></li>
+                    <li><span class="icon">🟢</span> Have <strong>good moral character</strong></li>
+                    <li><span class="icon">🟢</span> Know the <strong>history and government</strong> of the United States</li>
+                    <li><span class="icon">🟢</span> Be willing to take the <strong>Oath of Allegiance</strong></li>
+                </ul>
+                <div class="tip-box">
+                    💡 <strong>Tip:</strong> Use the USCIS website to check if you qualify
+                    before spending time on the application.
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card step-2" onclick="toggleStep(this)">
+            <div class="step-number">2</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">📝</span>
+                    <h3 class="step-title">File Form N-400</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-required">Required</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                Complete and submit the <strong>N-400 Application for Naturalization</strong>
+                online or by mail to USCIS.
+            </p>
+            <div class="step-details">
+                <ul class="info-list">
+                    <li><span class="icon">📄</span> Fill out <strong>Form N-400</strong> carefully and honestly</li>
+                    <li><span class="icon">💰</span> Pay the filing fee of <strong>\$725</strong> (includes biometrics)</li>
+                    <li><span class="icon">📎</span> Include a copy of your <strong>Green Card (front and back)</strong></li>
+                    <li><span class="icon">📬</span> Submit online at <strong>uscis.gov</strong> or mail to your local USCIS office</li>
+                    <li><span class="icon">📧</span> You will receive a <strong>receipt notice (Form I-797)</strong> confirming your application</li>
+                    <li><span class="icon">⏳</span> Processing time varies — typically <strong>8 to 14 months</strong></li>
+                </ul>
+                <div class="tip-box">
+                    💡 <strong>Tip:</strong> Answer every question truthfully.
+                    Lying on the N-400 can result in denial or deportation.
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card step-3" onclick="toggleStep(this)">
+            <div class="step-number">3</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">🖐️</span>
+                    <h3 class="step-title">Biometrics Appointment</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-required">Required</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                Attend your biometrics appointment at a USCIS Application
+                Support Center to have your fingerprints and photo taken.
+            </p>
+            <div class="step-details">
+                <ul class="info-list">
+                    <li><span class="icon">📬</span> USCIS will mail you an <strong>appointment notice</strong></li>
+                    <li><span class="icon">🪪</span> Bring your <strong>appointment notice</strong> and a <strong>valid photo ID</strong></li>
+                    <li><span class="icon">👆</span> Your <strong>fingerprints, photo, and signature</strong> will be taken</li>
+                    <li><span class="icon">🔍</span> Used for an <strong>FBI background check</strong></li>
+                    <li><span class="icon">⏱️</span> The appointment takes about <strong>15–30 minutes</strong></li>
+                </ul>
+                <div class="tip-box">
+                    💡 <strong>Tip:</strong> Do not reschedule unless absolutely necessary —
+                    it can delay your entire application.
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-card step-4" onclick="toggleStep(this)">
+            <div class="step-number">4</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">👮</span>
+                    <h3 class="step-title">Interview Day at USCIS</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-important">Most Important</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                This is the big day! You will meet with a USCIS officer who will
+                test your English and civics knowledge, and review your application.
+            </p>
+            <div class="step-details">
+
+                <p style="font-weight:bold; color:#333; margin-bottom:10px;">
+                    📌 What happens at the interview:
+                </p>
+
+                <ul class="info-list">
+                    <li><span class="icon">🔤</span>
+                        <div>
+                            <strong>English Reading Test</strong><br>
+                            <span style="color:#777; font-size:0.85rem;">
+                                You must read 1 out of 3 sentences correctly in English
+                            </span>
+                        </div>
+                    </li>
+                    <li><span class="icon">✍️</span>
+                        <div>
+                            <strong>English Writing Test</strong><br>
+                            <span style="color:#777; font-size:0.85rem;">
+                                You must write 1 out of 3 sentences correctly in English
+                            </span>
+                        </div>
+                    </li>
+                    <li><span class="icon">🏛️</span>
+                        <div>
+                            <strong>Civics Test</strong><br>
+                            <span style="color:#777; font-size:0.85rem;">
+                                Officer asks up to 10 questions from the 100 USCIS civics questions.
+                                You need to answer 6 out of 10 correctly to pass.
+                            </span>
+                        </div>
+                    </li>
+                    <li><span class="icon">📋</span>
+                        <div>
+                            <strong>N-400 Review</strong><br>
+                            <span style="color:#777; font-size:0.85rem;">
+                                Officer reviews your application and asks about your background
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="tip-box">
+                    💡 <strong>Tip:</strong> Arrive 15 minutes early. Bring your Green Card,
+                    passport, appointment notice, and any requested documents.
+                    Dress professionally — treat it like a job interview!
+                </div>
+
+                <a class="btn-practice" href="index.html">
+                    🎯 Practice Civics Questions →
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-card step-5" onclick="toggleStep(this)">
+            <div class="step-number">5</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">📬</span>
+                    <h3 class="step-title">Receive Your Decision</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-important">Important</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                After the interview, the USCIS officer will let you know the
+                result — either that day or by mail.
+            </p>
+            <div class="step-details">
+                <ul class="info-list">
+                    <li><span class="icon">✅</span>
+                        <div>
+                            <strong>Granted</strong> — You passed! 
+                            You will be scheduled for the Oath ceremony.
+                        </div>
+                    </li>
+                    <li><span class="icon">⏳</span>
+                        <div>
+                            <strong>Continued</strong> — More documents needed
+                            or you need to retake a portion of the test.
+                        </div>
+                    </li>
+                    <li><span class="icon">❌</span>
+                        <div>
+                            <strong>Denied</strong> — You did not qualify.
+                            You can appeal the decision within 30 days.
+                        </div>
+                    </li>
+                </ul>
+                <div class="tip-box">
+                    💡 <strong>Tip:</strong> If you fail the civics or English test,
+                    you will get ONE more chance 60–90 days later.
+                    If you fail again, your application will be denied.
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step-card step-6" onclick="toggleStep(this)">
+            <div class="step-number">6</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">🤝</span>
+                    <h3 class="step-title">Oath of Allegiance Ceremony</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-final">Final Step</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                Attend your Oath of Allegiance ceremony — the final and most
+                meaningful step of becoming a U.S. citizen.
+            </p>
+            <div class="step-details">
+                <ul class="info-list">
+                    <li><span class="icon">📬</span> Receive <strong>Form N-445</strong> (Notice of Naturalization Oath Ceremony) by mail</li>
+                    <li><span class="icon">🏛️</span> Ceremony held at a <strong>federal courthouse or USCIS office</strong></li>
+                    <li><span class="icon">🪪</span> Turn in your <strong>Green Card</strong> — you won't need it anymore!</li>
+                    <li><span class="icon">🗣️</span> Recite the <strong>Oath of Allegiance</strong> with other new citizens</li>
+                    <li><span class="icon">📜</span> Receive your <strong>Certificate of Naturalization</strong></li>
+                </ul>
+                <div class="tip-box">
+                    💡 <strong>Tip:</strong> Bring family! It's a celebration.
+                    Some ceremonies are held at historic landmarks
+                    like the Statue of Liberty or Independence Hall.
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 7 -->
+        <div class="step-card step-7" onclick="toggleStep(this)">
+            <div class="step-number">7</div>
+            <div class="step-header">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span style="font-size:1.8rem;">🎉</span>
+                    <h3 class="step-title">You Are Now a U.S. Citizen!</h3>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span class="step-badge badge-optional">Celebrate!</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <p class="step-description">
+                Congratulations! You are officially a United States citizen.
+                Here is what you can do now.
+            </p>
+            <div class="step-details">
+                <ul class="info-list">
+                    <li><span class="icon">🗳️</span> <strong>Register to vote</strong> in federal, state, and local elections</li>
+                    <li><span class="icon">🛂</span> Apply for a <strong>U.S. Passport</strong></li>
+                    <li><span class="icon">👨‍👩‍👧</span> Petition to bring <strong>family members</strong> to the U.S.</li>
+                    <li><span class="icon">💼</span> Apply for <strong>federal government jobs</strong></li>
+                    <li><span class="icon">🎓</span> Apply for <strong>federal scholarships and grants</strong></li>
+                    <li><span class="icon">🛡️</span> You <strong>cannot be deported</strong> as a U.S. citizen</li>
+                </ul>
+                <div class="tip-box">
+                    🎉 <strong>Congratulations!</strong> Welcome to the United States of America!
+                    Your journey and hard work have paid off.
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- end timeline -->
+
+    <!-- BOTTOM CTA -->
+    <div class="cta-section">
+        <div class="cta-card">
+            <h2>Ready to Practice? 🎯</h2>
+            <p>Start practicing the 100 USCIS civics questions
+                or simulate a real interview with our Officer Console.</p>
+            <div class="cta-buttons">
+                <a class="btn-cta" href="index.html">📚 Practice Civics</a>
+                <a class="btn-cta-outline" href="officer.html">👮 Officer Simulator</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleStep(card) {
+            card.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>

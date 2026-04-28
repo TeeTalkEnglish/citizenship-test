@@ -416,3 +416,67 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================
+   SECTION LABELS
+   ===================== */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 900px;
+    margin: 30px auto 12px auto;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #444;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.section-label-icon {
+    font-size: 1.3rem;
+}
+
+/* Divider line inside label */
+.section-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: #f0f0f0;
+    margin-left: 10px;
+    border-radius: 2px;
+}
+
+/* =====================
+   SINGLE ROW GRID
+   ===================== */
+.topic-grid.single-row {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 300px));
+    justify-content: center;
+}
+
+/* =====================
+   GUIDE CARD
+   ===================== */
+.guide-card {
+    border-top: 4px solid #1565C0 !important;
+}
+
+.guide-badge {
+    background: #e3f2fd !important;
+    color: #1565C0 !important;
+}
+
+/* =====================
+   FINAL / REAL TEST CARD
+   ===================== */
+.final-card {
+    border-top: 4px solid #6A1B9A !important;
+}
+
+.final-badge {
+    background: #f3e5f5 !important;
+    color: #6A1B9A !important;
+}
