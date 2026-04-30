@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small Talk & Office Words</title>
+<link rel="stylesheet" href="../css/style.css">
+<a href="../index.html" class="back-btn">← Back Home</a>
+</head>
+<body>
+
+    <div class="small-talk-page">
+
+        <header class="small-talk-header">
+            <a href="index.html" class="back-btn">← Back Home</a>
+            <h1>🗣️ Small Talk & Office Words</h1>
+            <p>Learn small words and phrases for the citizenship interview office.</p>
+        </header>
+
+        <!-- CATEGORY BUTTONS -->
+        <div class="small-talk-menu">
+            <a href="#finger-names">✋ Finger Names</a>
+            <a href="#body-words">🧍 Body Words</a>
+            <a href="#office-instructions">🏢 Office Instructions</a>
+            <a href="#waiting-room">🪑 Waiting Room Words</a>
+            <a href="#id-documents">🪪 ID and Documents</a>
+            <a href="#polite-answers">😊 Polite Answers</a>
+            <a href="#directions">➡️ Directions</a>
+            <a href="#emergency">❓ Confusion Phrases</a>
+        </div>
+
+        <!-- SECTION 1 -->
+        <section class="small-talk-section" id="finger-names">
+            <h2>✋ Finger Names</h2>
+            <p class="section-description">
+                Learn the names of your fingers. This can help when someone says, “Please scan your index finger.”
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card">
+                    <div class="small-icon">👍</div>
+                    <h3>Thumb</h3>
+                    <p><strong>Example:</strong> This is my thumb.</p>
+                    <button onclick="speakText('Thumb. This is my thumb.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">☝️</div>
+                    <h3>Index Finger</h3>
+                    <p><strong>Example:</strong> This is my index finger.</p>
+                    <button onclick="speakText('Index finger. This is my index finger.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🖐️</div>
+                    <h3>Middle Finger</h3>
+                    <p><strong>Example:</strong> This is my middle finger.</p>
+                    <button onclick="speakText('Middle finger. This is my middle finger.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">💍</div>
+                    <h3>Ring Finger</h3>
+                    <p><strong>Example:</strong> This is my ring finger.</p>
+                    <button onclick="speakText('Ring finger. This is my ring finger.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🤙</div>
+                    <h3>Pinky</h3>
+                    <p><strong>Example:</strong> This is my pinky.</p>
+                    <button onclick="speakText('Pinky. This is my pinky.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="small-talk-section" id="body-words">
+            <h2>🧍 Body Words</h2>
+            <p class="section-description">
+                These words can help you understand simple instructions.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card">
+                    <div class="small-icon">👁️</div>
+                    <h3>Eyes</h3>
+                    <p><strong>Example:</strong> Please look at the camera.</p>
+                    <button onclick="speakText('Eyes. Please look at the camera.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">👂</div>
+                    <h3>Ears</h3>
+                    <p><strong>Example:</strong> I can hear you.</p>
+                    <button onclick="speakText('Ears. I can hear you.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">👄</div>
+                    <h3>Mouth</h3>
+                    <p><strong>Example:</strong> Please speak clearly.</p>
+                    <button onclick="speakText('Mouth. Please speak clearly.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">✋</div>
+                    <h3>Hand</h3>
+                    <p><strong>Example:</strong> Raise your right hand.</p>
+                    <button onclick="speakText('Hand. Raise your right hand.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">👈</div>
+                    <h3>Left Hand</h3>
+                    <p><strong>Example:</strong> Use your left hand.</p>
+                    <button onclick="speakText('Left hand. Use your left hand.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">👉</div>
+                    <h3>Right Hand</h3>
+                    <p><strong>Example:</strong> Raise your right hand.</p>
+                    <button onclick="speakText('Right hand. Raise your right hand.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="small-talk-section" id="office-instructions">
+            <h2>🏢 Office Instructions</h2>
+            <p class="section-description">
+                These are common instructions students may hear at the office.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card phrase-card-large">
+                    <h3>Please scan your finger.</h3>
+                    <p>Meaning: Put your finger on the machine.</p>
+                    <button onclick="speakText('Please scan your finger.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Please show your ID.</h3>
+                    <p>Meaning: Show your identification card.</p>
+                    <button onclick="speakText('Please show your ID.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Please sign here.</h3>
+                    <p>Meaning: Write your signature here.</p>
+                    <button onclick="speakText('Please sign here.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Please look at the camera.</h3>
+                    <p>Meaning: Look at the camera for your photo.</p>
+                    <button onclick="speakText('Please look at the camera.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Please raise your right hand.</h3>
+                    <p>Meaning: Lift your right hand for the oath.</p>
+                    <button onclick="speakText('Please raise your right hand.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Please follow me.</h3>
+                    <p>Meaning: Walk with the officer.</p>
+                    <button onclick="speakText('Please follow me.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section class="small-talk-section" id="waiting-room">
+            <h2>🪑 Waiting Room Words</h2>
+            <p class="section-description">
+                Words and phrases for the waiting room.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card">
+                    <div class="small-icon">🪑</div>
+                    <h3>Chair</h3>
+                    <p><strong>Example:</strong> Please have a seat.</p>
+                    <button onclick="speakText('Chair. Please have a seat.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">⏰</div>
+                    <h3>Appointment</h3>
+                    <p><strong>Example:</strong> I have an appointment.</p>
+                    <button onclick="speakText('Appointment. I have an appointment.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🧾</div>
+                    <h3>Notice</h3>
+                    <p><strong>Example:</strong> Here is my appointment notice.</p>
+                    <button onclick="speakText('Notice. Here is my appointment notice.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🚪</div>
+                    <h3>Door</h3>
+                    <p><strong>Example:</strong> Please wait by the door.</p>
+                    <button onclick="speakText('Door. Please wait by the door.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🪟</div>
+                    <h3>Window</h3>
+                    <p><strong>Example:</strong> Go to window number two.</p>
+                    <button onclick="speakText('Window. Go to window number two.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🕐</div>
+                    <h3>Wait</h3>
+                    <p><strong>Example:</strong> Please wait here.</p>
+                    <button onclick="speakText('Wait. Please wait here.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section class="small-talk-section" id="id-documents">
+            <h2>🪪 ID and Documents</h2>
+            <p class="section-description">
+                Important documents students may need to recognize.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card">
+                    <div class="small-icon">🪪</div>
+                    <h3>ID</h3>
+                    <p><strong>Example:</strong> Here is my ID.</p>
+                    <button onclick="speakText('ID. Here is my ID.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">💳</div>
+                    <h3>Green Card</h3>
+                    <p><strong>Example:</strong> Here is my green card.</p>
+                    <button onclick="speakText('Green card. Here is my green card.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">📘</div>
+                    <h3>Passport</h3>
+                    <p><strong>Example:</strong> This is my passport.</p>
+                    <button onclick="speakText('Passport. This is my passport.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🚗</div>
+                    <h3>Driver License</h3>
+                    <p><strong>Example:</strong> This is my driver license.</p>
+                    <button onclick="speakText('Driver license. This is my driver license.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">📄</div>
+                    <h3>Appointment Notice</h3>
+                    <p><strong>Example:</strong> I have my appointment notice.</p>
+                    <button onclick="speakText('Appointment notice. I have my appointment notice.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">✍️</div>
+                    <h3>Signature</h3>
+                    <p><strong>Example:</strong> This is my signature.</p>
+                    <button onclick="speakText('Signature. This is my signature.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section class="small-talk-section" id="polite-answers">
+            <h2>😊 Polite Answers</h2>
+            <p class="section-description">
+                Simple answers students can use politely.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card phrase-card-large">
+                    <h3>Good morning.</h3>
+                    <p>Use this when you arrive in the morning.</p>
+                    <button onclick="speakText('Good morning.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Good afternoon.</h3>
+                    <p>Use this after 12:00 PM.</p>
+                    <button onclick="speakText('Good afternoon.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Thank you.</h3>
+                    <p>Use this to be polite.</p>
+                    <button onclick="speakText('Thank you.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>You're welcome.</h3>
+                    <p>Say this after someone says thank you.</p>
+                    <button onclick="speakText('You are welcome.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Yes, I understand.</h3>
+                    <p>Use this when you understand.</p>
+                    <button onclick="speakText('Yes, I understand.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large">
+                    <h3>Okay.</h3>
+                    <p>Use this for simple agreement.</p>
+                    <button onclick="speakText('Okay.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section class="small-talk-section" id="directions">
+            <h2>➡️ Directions</h2>
+            <p class="section-description">
+                Direction words that may help inside the building.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card">
+                    <div class="small-icon">⬅️</div>
+                    <h3>Left</h3>
+                    <p><strong>Example:</strong> Turn left.</p>
+                    <button onclick="speakText('Left. Turn left.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">➡️</div>
+                    <h3>Right</h3>
+                    <p><strong>Example:</strong> Turn right.</p>
+                    <button onclick="speakText('Right. Turn right.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">⬆️</div>
+                    <h3>Straight</h3>
+                    <p><strong>Example:</strong> Go straight.</p>
+                    <button onclick="speakText('Straight. Go straight.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🚪</div>
+                    <h3>Room</h3>
+                    <p><strong>Example:</strong> Go to room three.</p>
+                    <button onclick="speakText('Room. Go to room three.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🔢</div>
+                    <h3>Number</h3>
+                    <p><strong>Example:</strong> What is your number?</p>
+                    <button onclick="speakText('Number. What is your number?')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card">
+                    <div class="small-icon">🚻</div>
+                    <h3>Restroom</h3>
+                    <p><strong>Example:</strong> Where is the restroom?</p>
+                    <button onclick="speakText('Restroom. Where is the restroom?')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section class="small-talk-section emergency-section" id="emergency">
+            <h2>❓ Emergency / Confusion Phrases</h2>
+            <p class="section-description">
+                Very important phrases if the student does not understand.
+            </p>
+
+            <div class="small-talk-grid">
+
+                <div class="small-card phrase-card-large important-card">
+                    <h3>Can you repeat, please?</h3>
+                    <p>Use this when you need to hear it again.</p>
+                    <button onclick="speakText('Can you repeat, please?')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large important-card">
+                    <h3>Can you speak slowly, please?</h3>
+                    <p>Use this when the person talks too fast.</p>
+                    <button onclick="speakText('Can you speak slowly, please?')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large important-card">
+                    <h3>I do not understand.</h3>
+                    <p>Use this if you are confused.</p>
+                    <button onclick="speakText('I do not understand.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large important-card">
+                    <h3>Can you help me, please?</h3>
+                    <p>Use this when you need help.</p>
+                    <button onclick="speakText('Can you help me, please?')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large important-card">
+                    <h3>I need an interpreter.</h3>
+                    <p>Use this if the student needs language help.</p>
+                    <button onclick="speakText('I need an interpreter.')">🔊 Listen</button>
+                </div>
+
+                <div class="small-card phrase-card-large important-card">
+                    <h3>I am nervous.</h3>
+                    <p>Use this if the student feels nervous.</p>
+                    <button onclick="speakText('I am nervous.')">🔊 Listen</button>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function speakText(text) {
+            window.speechSynthesis.cancel();
+
+            const speech = new SpeechSynthesisUtterance(text);
+            speech.lang = "en-US";
+            speech.rate = 0.85;
+            speech.pitch = 1;
+
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+
+</body>
+</html>

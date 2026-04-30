@@ -480,3 +480,419 @@ body {
     background: #f3e5f5 !important;
     color: #6A1B9A !important;
 }
+
+/* ============================= */
+/* Small Talk Page */
+/* ============================= */
+
+.small-talk-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.page-header {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.page-header h1 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.back-btn {
+    display: inline-block;
+    background: white;
+    color: #ea580c;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.lesson-section {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.lesson-section h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.lesson-note {
+    text-align: center;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+.word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+}
+
+.word-card,
+.phrase-card {
+    background: #f8fafc;
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.word-card:hover,
+.phrase-card:hover {
+    transform: translateY(-3px);
+    border-color: #f97316;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+.word-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.word-card h3,
+.phrase-card h3 {
+    margin: 8px 0;
+    color: #111827;
+}
+
+.word-card p,
+.phrase-card p {
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.word-card button,
+.phrase-card button,
+.practice-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.word-card button:hover,
+.phrase-card button:hover,
+.practice-btn:hover {
+    background: #1d4ed8;
+}
+
+.phrase-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.practice-box {
+    border: 3px solid #f97316;
+}
+
+.dialogue {
+    background: #fef3c7;
+    border-radius: 14px;
+    padding: 18px;
+    max-width: 650px;
+    margin: 0 auto 18px;
+}
+
+.dialogue p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.practice-btn {
+    display: block;
+    margin: 0 auto;
+    background: #16a34a;
+}
+
+.practice-btn:hover {
+    background: #15803d;
+}
+
+/* ============================= */
+/* Section Divider Style */
+/* ============================= */
+
+.section-divider {
+    width: 100%;
+    max-width: 800px;
+    margin: 32px auto 22px;
+    background: white;
+    border-radius: 10px;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.section-icon {
+    font-size: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+    white-space: nowrap;
+}
+
+.section-line {
+    height: 1px;
+    background: #e5e7eb;
+    flex: 1;
+}
+
+/* Center the Small Talk card */
+.small-talk-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.small-talk-card {
+    width: 300px;
+    min-height: 200px;
+}
+
+/* Make the Small Talk icon cleaner */
+.small-talk-card .topic-icon {
+    font-size: 42px;
+    margin-bottom: 16px;
+}
+
+/* ============================= */
+/* Small Talk & Office Words Page */
+/* ============================= */
+
+.small-talk-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.small-talk-header {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    text-align: center;
+    padding: 32px 20px;
+    border-radius: 18px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.14);
+}
+
+.small-talk-header h1 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+.small-talk-header p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.back-btn {
+    display: inline-block;
+    background: white;
+    color: #ea580c;
+    padding: 9px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.back-btn:hover {
+    background: #fff7ed;
+}
+
+/* Top category menu */
+
+.small-talk-menu {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.small-talk-menu a {
+    background: #f8fafc;
+    color: #1f2937;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid #e5e7eb;
+    transition: 0.2s;
+}
+
+.small-talk-menu a:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* Lesson sections */
+
+.small-talk-section {
+    background: white;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 28px;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+    scroll-margin-top: 20px;
+}
+
+.small-talk-section h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.section-description {
+    text-align: center;
+    color: #6b7280;
+    max-width: 720px;
+    margin: 0 auto 24px;
+    font-size: 15px;
+}
+
+/* Cards */
+
+.small-talk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.small-card {
+    background: #f8fafc;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.small-card:hover {
+    transform: translateY(-4px);
+    border-color: #f97316;
+    box-shadow: 0 9px 20px rgba(0,0,0,0.10);
+}
+
+.small-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.small-card h3 {
+    margin: 8px 0;
+    color: #111827;
+    font-size: 18px;
+}
+
+.small-card p {
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.small-card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.small-card button:hover {
+    background: #1d4ed8;
+}
+
+.phrase-card-large {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Important emergency cards */
+
+.emergency-section {
+    border: 3px solid #ef4444;
+}
+
+.important-card {
+    background: #fff7ed;
+    border-color: #fb923c;
+}
+
+.important-card h3 {
+    color: #c2410c;
+}
+
+/* Smooth scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .small-talk-page {
+        padding: 14px;
+    }
+
+    .small-talk-header h1 {
+        font-size: 24px;
+    }
+
+    .small-talk-section {
+        padding: 18px;
+    }
+
+    .small-talk-section h2 {
+        font-size: 22px;
+    }
+
+    .small-talk-menu {
+        grid-template-columns: 1fr;
+    }
+}

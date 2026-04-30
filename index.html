@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Citizenship Interview Practice</title>
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
     </div>
 
     <div class="topic-grid single-row">
-        <div class="topic-card guide-card" onclick="window.location.href='steps.html'">
+        <div class="topic-card guide-card" onclick="window.location.href='pages/steps.html'">
             <span class="badge guide-badge">🗺️ Guide</span>
             <div class="topic-icon">🗽</div>
             <h3>Road to Citizenship</h3>
@@ -36,8 +36,25 @@
         </div>
     </div>
 
+<!-- SECTION 2: REAL-LIFE OFFICE PRACTICE -->
+<div class="section-divider">
+    <span class="section-icon">🏢</span>
+    <span class="section-title">Real-Life Office Practice</span>
+    <div class="section-line"></div>
+</div>
+
+<div class="topic-grid single-row small-talk-row">
+    <div class="topic-card small-talk-card"
+         onclick="window.location.href='pages/small-talk.html'">
+        <span class="badge easy-badge">🌟 Easy</span>
+        <div class="topic-icon">🗣️</div>
+        <h3>Small Talk & Office Words</h3>
+        <p>Practice simple words used at the interview office</p>
+    </div>
+</div>
+
     <!-- =====================
-         SECTION 2: CIVICS PRACTICE
+         SECTION 3: CIVICS PRACTICE
          ===================== -->
     <div class="section-label">
         <span class="section-label-icon">📚</span>
@@ -45,6 +62,7 @@
     </div>
 
     <div class="topic-grid">
+
         <div class="topic-card easy" onclick="selectTopic('symbols')">
             <span class="badge easy-badge">⭐ Easy</span>
             <div class="topic-icon">🇺🇸</div>
@@ -82,7 +100,7 @@
     </div>
 
     <!-- =====================
-         SECTION 3: REAL TEST
+         SECTION 4: REAL TEST
          ===================== -->
     <div class="section-label">
         <span class="section-label-icon">🏆</span>
@@ -91,7 +109,7 @@
 
     <div class="topic-grid single-row">
         <div class="topic-card final-card" 
-             onclick="window.location.href='interview.html'">
+             onclick="window.location.href='pages/interview.html'">
             <span class="badge final-badge">🏆 Real Test</span>
             <div class="topic-icon">👮</div>
             <h3>Citizenship Test Simulator</h3>
@@ -99,7 +117,7 @@
         </div>
 
         <div class="topic-card final-card"
-             onclick="window.location.href='officer.html'">
+             onclick="window.location.href='pages/officer.html'">
             <span class="badge final-badge">🏆 Real Test</span>
             <div class="topic-icon">🎯</div>
             <h3>Officer Console</h3>
@@ -185,6 +203,6 @@
         </div>
     </div>
 
-    <script src="game.js"></script>
+<script src="js/game.js"></script>
 </body>
 </html>
